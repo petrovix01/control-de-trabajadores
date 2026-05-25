@@ -1,0 +1,17 @@
+// ============================================================
+// REGLAS DE SEGURIDAD - Storage
+// Copia esto en Firebase Console → Storage → Reglas
+// ============================================================
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+    match /fotos/{file=**} {
+      allow read: if true;             // públicas para mostrar en expediente
+      allow write: if true;            // cualquiera puede subir al registrarse
+    }
+    match /firmas/{file=**} {
+      allow read: if request.auth != null;
+      allow write: if true;
+    }
+  }
+}

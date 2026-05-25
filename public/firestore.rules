@@ -1,0 +1,24 @@
+// ============================================================
+// REGLAS DE SEGURIDAD - Firestore
+// Copia este contenido en Firebase Console → Firestore → Reglas
+// ------------------------------------------------------------
+// - Cualquiera puede CREAR un trabajador (auto-registro por enlace)
+// - Solo administradores autenticados pueden LEER, EDITAR o ELIMINAR
+// ============================================================
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    match /trabajadores/{id} {
+      // Lectura solo para administradores autenticados
+      allow read: if request.auth != null;
+
+      // Crear: cualquiera puede registrarse (link público)
+      // Si quieres restringir, cambia a: if request.auth != null;
+      allow create: if true;
+
+      // Actualizar y eliminar: solo administradores
+      allow update, delete: if request.auth != null;
+    }
+  }
+}
